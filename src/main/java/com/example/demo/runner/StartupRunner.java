@@ -1,12 +1,15 @@
-package com.example.demo.bfh.runner;
+package com.example.demo.runner;
 
-import com.example.demo.bfh.model.GenWebhookResponse;
+import java.util.Map;
+
 import org.springframework.boot.CommandLineRunner;
-import org.springframework.http.*;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestTemplate;
 
-import java.util.Map;
+import com.example.demo.model.GenWebhookResponse;
 
 @Component
 public class StartupRunner implements CommandLineRunner {
@@ -15,7 +18,6 @@ public class StartupRunner implements CommandLineRunner {
     public void run(String... args) {
         RestTemplate restTemplate = new RestTemplate();
 
-        // 1. Generate webhook
         String url = "https://bfhldevapigw.healthrx.co.in/hiring/generateWebhook/JAVA";
         Map<String, String> requestBody = Map.of(
                 "name", "John Doe",
